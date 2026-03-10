@@ -1,0 +1,32 @@
+[
+    {
+        "id": 5001,
+        "name": "初入江湖",
+        "description": "与新手指导NPC对话",
+        "levelReq": 1,
+        "target": 1,
+        "targetType": "talk_to_npc",
+        "reward": {
+            "gold": 1000,
+            "exp": 1000
+        },
+        "prerequisites": [],
+        "repeatable": false,
+        "maxCount": 1
+    },
+    {
+        "id": 5002,
+        "name": "击败第一个BOSS",
+        "description": "击败新手村的BOSS",
+        "levelReq": 5,
+        "target": 1,
+        "targetType": "kill_boss",
+        "reward": {
+            "gold": 5000,
+            "exp": 5000
+        },
+        "prerequisites": [5001],
+        "repeatable": false,
+        "maxCount": 1
+    }
+]

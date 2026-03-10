@@ -3998,11 +3998,11 @@ class TestPrimitiveFieldsWithSameJsonName final :
     kValInt641FieldNumber = 8,
     kValUint641FieldNumber = 9,
     kValUint641FieldNumber_10 = 10,
-    kValBool1FieldNumber_11 = 11,
-    kValBool1FieldNumber = 12,
+    kValBool1FieldNumber = 11,
+    kValBool1FieldNumber_12 = 12,
     kValFloat1FieldNumber_15 = 15,
-    kValDouble1FieldNumber_13 = 13,
-    kValDouble1FieldNumber = 14,
+    kValDouble1FieldNumber = 13,
+    kValDouble1FieldNumber_14 = 14,
     kValFloat1FieldNumber = 16,
   };
   // optional string val_str1 = 1;

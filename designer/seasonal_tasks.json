@@ -1,0 +1,30 @@
+[
+    {
+        "id": 4001,
+        "name": "赛季挑战",
+        "description": "完成100个任务",
+        "levelReq": 50,
+        "target": 100,
+        "targetType": "complete_tasks",
+        "reward": {
+            "gold": 50000,
+            "exp": 250000
+        },
+        "repeatable": false,
+        "maxCount": 1
+    },
+    {
+        "id": 4002,
+        "name": "PVP大师",
+        "description": "在PVP中获得50场胜利",
+        "levelReq": 60,
+        "target": 50,
+        "targetType": "pvp_victory",
+        "reward": {
+            "gold": 100000,
+            "exp": 500000
+        },
+        "repeatable": false,
+        "maxCount": 1
+    }
+]

@@ -110,9 +110,11 @@ set(HEADER_FILES
     include/component/attack_component.h
     include/component/mail_component.h
     include/component/chat_component.h
+    include/component/task_component.h
     include/system/weapon_system.h
     include/system/mail_system.h
     include/system/chat_system.h
+    include/system/task_system.h
 )
 
 # 可执行文件

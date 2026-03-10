@@ -12,7 +12,7 @@ int main() {
     mmo::LuaEngine::Instance().Initialize();
     
     // Load test script
-    mmo::LuaEngine::Instance().DoFile("lua/test_chat.lua");
+    mmo::LuaEngine::Instance().DoFile("lua/test_task.lua");
     
     // Run application
     mmo::Application::Instance().Run();

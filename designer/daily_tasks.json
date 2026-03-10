@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1001,
+        "name": "消灭怪物",
+        "description": "消灭10个怪物",
+        "levelReq": 1,
+        "target": 10,
+        "targetType": "kill_monster",
+        "reward": {
+            "gold": 100,
+            "exp": 500
+        },
+        "repeatable": true,
+        "maxCount": 3
+    },
+    {
+        "id": 1002,
+        "name": "收集物品",
+        "description": "收集5个草药",
+        "levelReq": 1,
+        "target": 5,
+        "targetType": "collect_item",
+        "reward": {
+            "gold": 50,
+            "exp": 250
+        },
+        "repeatable": true,
+        "maxCount": 5
+    }
+]

@@ -1,0 +1,26 @@
+[2026-03-10 09:20:45] [INFO] Logger initialized
+[2026-03-10 09:20:45] [INFO] Application initialized successfully
+[2026-03-10 09:20:45] [INFO] Lua engine initialized successfully
+[2026-03-10 09:20:45] [INFO] Sent mail to player {}: {}
+[2026-03-10 09:20:45] [ERROR] Lua dofile error: lua/test_mail.lua:35: attempt to call a table value (global 'MailAttachment')
+[2026-03-10 09:20:45] [INFO] Application started
+[2026-03-10 09:21:46] [INFO] Logger initialized
+[2026-03-10 09:21:46] [INFO] Application initialized successfully
+[2026-03-10 09:21:46] [INFO] Lua engine initialized successfully
+[2026-03-10 09:21:46] [INFO] Sent mail to player {}: {}
+[2026-03-10 09:21:46] [INFO] Sent mail to player {}: {}
+[2026-03-10 09:21:46] [INFO] Sent mail to player {}: {}
+[2026-03-10 09:21:46] [INFO] MailSystem shutdown
+[2026-03-10 09:21:46] [INFO] Application started
+[2026-03-10 09:36:07] [INFO] Logger initialized
+[2026-03-10 09:36:07] [INFO] Application initialized successfully
+[2026-03-10 09:36:07] [INFO] Lua engine initialized successfully
+[2026-03-10 09:36:07] [ERROR] Lua dofile error: lua/test_chat.lua:38: bad argument #2 to 'SendMessage' (unregistered class expected, got number)
+[2026-03-10 09:36:07] [INFO] Application started
+[2026-03-10 09:37:27] [INFO] Logger initialized
+[2026-03-10 09:37:27] [INFO] Application initialized successfully
+[2026-03-10 09:37:27] [INFO] Lua engine initialized successfully
+[2026-03-10 09:37:27] [INFO] Player {} sent message to channel {}: {}
+[2026-03-10 09:37:27] [INFO] Player {} whispered to {}: {}
+[2026-03-10 09:37:27] [INFO] ChatSystem shutdown
+[2026-03-10 09:37:27] [INFO] Application started

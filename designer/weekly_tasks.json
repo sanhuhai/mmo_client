@@ -1,0 +1,30 @@
+[
+    {
+        "id": 2001,
+        "name": "每周挑战",
+        "description": "完成10个每日任务",
+        "levelReq": 10,
+        "target": 10,
+        "targetType": "complete_daily_tasks",
+        "reward": {
+            "gold": 1000,
+            "exp": 5000
+        },
+        "repeatable": false,
+        "maxCount": 1
+    },
+    {
+        "id": 2002,
+        "name": "击败BOSS",
+        "description": "击败5个BOSS",
+        "levelReq": 20,
+        "target": 5,
+        "targetType": "kill_boss",
+        "reward": {
+            "gold": 2000,
+            "exp": 10000
+        },
+        "repeatable": false,
+        "maxCount": 1
+    }
+]

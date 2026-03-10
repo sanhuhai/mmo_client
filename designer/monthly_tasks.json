@@ -1,0 +1,30 @@
+[
+    {
+        "id": 3001,
+        "name": "月度目标",
+        "description": "完成40个每日任务",
+        "levelReq": 30,
+        "target": 40,
+        "targetType": "complete_daily_tasks",
+        "reward": {
+            "gold": 5000,
+            "exp": 25000
+        },
+        "repeatable": false,
+        "maxCount": 1
+    },
+    {
+        "id": 3002,
+        "name": "公会贡献",
+        "description": "为公会贡献1000点",
+        "levelReq": 40,
+        "target": 1000,
+        "targetType": "guild_contribution",
+        "reward": {
+            "gold": 10000,
+            "exp": 50000
+        },
+        "repeatable": false,
+        "maxCount": 1
+    }
+]

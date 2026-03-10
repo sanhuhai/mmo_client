@@ -1,0 +1,32 @@
+[
+    {
+        "id": 6001,
+        "name": "寻找失物",
+        "description": "帮助村民寻找丢失的物品",
+        "levelReq": 10,
+        "target": 1,
+        "targetType": "find_item",
+        "reward": {
+            "gold": 2000,
+            "exp": 2000
+        },
+        "prerequisites": [],
+        "repeatable": false,
+        "maxCount": 1
+    },
+    {
+        "id": 6002,
+        "name": "护送商队",
+        "description": "护送商队到目的地",
+        "levelReq": 15,
+        "target": 1,
+        "targetType": "escort_caravan",
+        "reward": {
+            "gold": 5000,
+            "exp": 5000
+        },
+        "prerequisites": [],
+        "repeatable": false,
+        "maxCount": 1
+    }
+]

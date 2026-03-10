@@ -108,7 +108,11 @@ set(HEADER_FILES
     include/component/player_component.h
     include/component/weapon_component.h
     include/component/attack_component.h
+    include/component/mail_component.h
+    include/component/chat_component.h
     include/system/weapon_system.h
+    include/system/mail_system.h
+    include/system/chat_system.h
 )
 
 # 可执行文件

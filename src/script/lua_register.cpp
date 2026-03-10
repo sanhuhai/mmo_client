@@ -12,7 +12,11 @@
 #include "component/player_component.h"
 #include "component/weapon_component.h"
 #include "component/attack_component.h"
+#include "component/mail_component.h"
+#include "component/chat_component.h"
 #include "system/weapon_system.h"
+#include "system/mail_system.h"
+#include "system/chat_system.h"
 
 #include <LuaBridge/LuaBridge.h>
 
@@ -234,6 +238,79 @@ void LuaRegister::RegisterECS(lua_State* L) {
         .addFunction("GetCriticalRate", &AttackComponent::GetCriticalRate)
         .endClass();
 
+    // Register MailAttachment
+    getGlobalNamespace(L)
+        .beginClass<MailAttachment>("MailAttachment")
+        .addFunction("GetItemId", [](MailAttachment* a) { return a->itemId; })
+        .addFunction("SetItemId", [](MailAttachment* a, uint64_t v) { a->itemId = v; })
+        .addFunction("GetItemName", [](MailAttachment* a) { return a->itemName; })
+        .addFunction("SetItemName", [](MailAttachment* a, const std::string& v) { a->itemName = v; })
+        .addFunction("GetQuantity", [](MailAttachment* a) { return a->quantity; })
+        .addFunction("SetQuantity", [](MailAttachment* a, int32_t v) { a->quantity = v; })
+        .endClass();
+
+    // Register Mail
+    getGlobalNamespace(L)
+        .beginClass<Mail>("Mail")
+        .addFunction("GetMailId", [](Mail* m) { return m->mailId; })
+        .addFunction("GetSender", [](Mail* m) { return m->sender; })
+        .addFunction("GetSubject", [](Mail* m) { return m->subject; })
+        .addFunction("GetContent", [](Mail* m) { return m->content; })
+        .addFunction("GetStatus", [](Mail* m) { return static_cast<int32_t>(m->status); })
+        .addFunction("GetType", [](Mail* m) { return static_cast<int32_t>(m->type); })
+        .addFunction("IsExpired", &Mail::IsExpired)
+        .addFunction("HasAttachments", &Mail::HasAttachments)
+        .addFunction("CanClaim", &Mail::CanClaim)
+        .endClass();
+
+    // Register MailComponent
+    getGlobalNamespace(L)
+        .beginClass<MailComponent>("MailComponent")
+        .addFunction("GetUnreadCount", [](MailComponent* comp) { return comp->unreadCount; })
+        .addFunction("GetTotalCount", [](MailComponent* comp) { return comp->totalCount; })
+        .addFunction("IsFull", &MailComponent::IsFull)
+        .endClass();
+
+    // Register MailSystem
+    getGlobalNamespace(L)
+        .beginClass<MailSystem>("MailSystem")
+        .addFunction("SendSystemMail", &MailSystem::SendSystemMail)
+        .addFunction("MarkMailAsRead", &MailSystem::MarkMailAsRead)
+        .addFunction("ClaimMailAttachments", &MailSystem::ClaimMailAttachments)
+        .addFunction("DeleteMail", &MailSystem::DeleteMail)
+        .endClass();
+
+    // Register ChatMsg
+    getGlobalNamespace(L)
+        .beginClass<ChatMsg>("ChatMsg")
+        .addFunction("GetMessageId", [](ChatMsg* m) { return m->messageId; })
+        .addFunction("GetChannel", [](ChatMsg* m) { return static_cast<int32_t>(m->channel); })
+        .addFunction("GetSender", [](ChatMsg* m) { return m->sender; })
+        .addFunction("GetContent", [](ChatMsg* m) { return m->content; })
+        .addFunction("GetTimestamp", [](ChatMsg* m) { return m->timestamp; })
+        .addFunction("IsRead", [](ChatMsg* m) { return m->isRead; })
+        .endClass();
+
+    // Register ChatComponent
+    getGlobalNamespace(L)
+        .beginClass<ChatComponent>("ChatComponent")
+        .addFunction("GetUnreadCount", [](ChatComponent* comp) { return comp->unreadCount; })
+        .addFunction("GetTotalCount", [](ChatComponent* comp) { return comp->totalCount; })
+        .endClass();
+
+    // Register ChatSystem
+    getGlobalNamespace(L)
+        .beginClass<ChatSystem>("ChatSystem")
+        .addFunction("SendMessage", &ChatSystem::SendMessage)
+        .addFunction("SendWhisper", &ChatSystem::SendWhisper)
+        .addFunction("SendSystemMessage", &ChatSystem::SendSystemMessage)
+        .addFunction("MarkMessageAsRead", &ChatSystem::MarkMessageAsRead)
+        .addFunction("MarkAllMessagesAsRead", &ChatSystem::MarkAllMessagesAsRead)
+        .addFunction("ClearMessagesByChannel", &ChatSystem::ClearMessagesByChannel)
+        .addFunction("ClearAllMessages", &ChatSystem::ClearAllMessages)
+        .addFunction("GetUnreadCount", &ChatSystem::GetUnreadCount)
+        .endClass();
+
     // Register WeaponSystem
     getGlobalNamespace(L)
         .beginClass<WeaponSystem>("WeaponSystem")
@@ -281,6 +358,30 @@ void LuaRegister::RegisterECS(lua_State* L) {
         })
         .addFunction("GetAttackComponent", [](World* world, Entity entity) -> AttackComponent* {
             return world->GetComponent<AttackComponent>(entity);
+        })
+        .addFunction("AddMailComponent", [](World* world, Entity entity) -> MailComponent* {
+            return world->AddComponent<MailComponent>(entity);
+        })
+        .addFunction("GetMailComponent", [](World* world, Entity entity) -> MailComponent* {
+            return world->GetComponent<MailComponent>(entity);
+        })
+        .addFunction("AddMailSystem", [](World* world) -> MailSystem* {
+            return world->AddSystem<MailSystem>();
+        })
+        .addFunction("GetMailSystem", [](World* world) -> MailSystem* {
+            return world->GetSystem<MailSystem>();
+        })
+        .addFunction("AddChatComponent", [](World* world, Entity entity) -> ChatComponent* {
+            return world->AddComponent<ChatComponent>(entity);
+        })
+        .addFunction("GetChatComponent", [](World* world, Entity entity) -> ChatComponent* {
+            return world->GetComponent<ChatComponent>(entity);
+        })
+        .addFunction("AddChatSystem", [](World* world) -> ChatSystem* {
+            return world->AddSystem<ChatSystem>();
+        })
+        .addFunction("GetChatSystem", [](World* world) -> ChatSystem* {
+            return world->GetSystem<ChatSystem>();
         })
         .addFunction("GetWeaponSystem", [](World* world) -> WeaponSystem* {
             return world->GetSystem<WeaponSystem>();
